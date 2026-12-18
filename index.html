@@ -1,95 +1,77 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b35"><meta name="description" content="價格線索局：為股票新手設計的互動學習 App">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>價格線索局｜股票新手學習 App</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2d"><title>價格線索局｜股票新手學習實驗室</title>
 <style>
-:root{--navy:#101b35;--blue:#243e68;--teal:#55c6ae;--bg:#f3f6fb;--ink:#17233c;--muted:#68758b;--line:#e2e8f0;--white:#fff;--red:#d66b6b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
-header{background:linear-gradient(140deg,var(--navy),var(--blue));color:white;padding:26px 20px 22px;border-radius:0 0 26px 26px}
-.wrap{max-width:760px;margin:auto;padding:0 16px 36px}.brand{font-size:11px;letter-spacing:2px;opacity:.7}.headrow{display:flex;justify-content:space-between;align-items:center}.logo{font-size:28px;font-weight:850;margin:14px 0 4px}.sub{font-size:13px;opacity:.78}.progress{height:6px;background:#ffffff35;border-radius:8px;margin-top:18px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--teal);width:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px}.stat small,.muted{color:var(--muted)}.stat b{display:block;font-size:23px;margin-top:4px}
-nav{display:flex;gap:5px;background:#e8edf5;padding:5px;border-radius:13px;overflow:auto;margin:14px 0}nav button{border:0;background:transparent;padding:10px 12px;border-radius:10px;white-space:nowrap;color:#526079;font-weight:700}nav button.active{background:white;color:var(--ink);box-shadow:0 2px 7px #17233c12}
-h2{font-size:20px;margin:7px 0}h3{margin:0 0 8px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:750}.hero-card{background:linear-gradient(135deg,#e4f5f1,#eef3fc);border:1px solid #d7eae6;border-radius:18px;padding:18px;margin-bottom:12px}.btn{background:var(--navy);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:750;cursor:pointer}.btn.secondary{background:#eaf0f8;color:var(--navy)}.btn.full{width:100%;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border:1px solid var(--line);background:white;border-radius:16px;padding:15px;text-align:left;cursor:pointer}.tile .emoji{font-size:25px}.tile b{display:block;margin:8px 0 3px}.tile small{color:var(--muted)}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:5px 9px;font-size:11px;color:var(--muted)}
-.panel{background:#f6f8fb;border-radius:13px;padding:13px;margin:12px 0}.bigprice{font-size:36px;font-weight:850;margin:8px 0}.choice{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;color:var(--ink)}.choice.selected{border-color:#4c9f91;background:#effaf7}.feedback{font-size:14px;line-height:1.65;margin-top:12px}.good{color:#167b68}.bad{color:#b45b5b}section[hidden]{display:none}
-details{border-bottom:1px solid var(--line);padding:13px 0}summary{font-weight:750;cursor:pointer}details p{font-size:14px;color:var(--muted);line-height:1.7}
-svg{width:100%;height:auto}.disclaimer{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;margin:22px 5px}
-@media(min-width:600px){header{border-radius:0 0 32px 32px}.wrap{padding-top:0}.logo{font-size:34px}}
+:root{--bg:#f3f6fb;--ink:#17243a;--muted:#6c7890;--navy:#101b2d;--teal:#147d75;--line:#e3e9f1;--red:#d83b36;--green:#16834a;--yellow:#d49a16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:linear-gradient(135deg,#101b2d,#183d50);color:white;padding:24px max(18px,calc((100% - 1080px)/2)) 30px}header small{color:#a9d9d2;letter-spacing:2px}h1{margin:9px 0 6px;font-size:clamp(27px,5vw,42px)}header p{color:#d2dce8;margin:0;line-height:1.7}.wrap{max-width:1080px;margin:auto;padding:18px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.nav button,.btn{border:0;border-radius:12px;padding:11px 15px;background:#e4ebf2;color:#203149;font-weight:700;cursor:pointer}.nav button.active,.btn.primary{background:var(--teal);color:white}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 6px 22px #1c35500a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.amount{width:100%;min-height:48px;border:1px solid #d8e0ea;border-radius:11px;padding:12px;font-size:18px;color:var(--ink);background:white;appearance:auto;-webkit-appearance:auto;touch-action:manipulation}.muted{color:var(--muted);font-size:13px;line-height:1.6}.asset{border:1px solid var(--line);border-radius:15px;padding:14px;cursor:pointer;display:flex;align-items:center;gap:10px}.asset.selected{border:2px solid var(--teal);background:#f0faf8}.asset input{accent-color:var(--teal);width:18px;height:18px}.asset strong{display:block}.asset small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.stat{background:#f5f8fb;border-radius:14px;padding:14px}.stat small{display:block;color:var(--muted)}.stat b{display:block;font-size:22px;margin-top:5px}.bar{height:10px;background:#edf1f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--teal)}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{display:inline-block;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;background:#edf2f7}.red{color:var(--red)}.green{color:var(--green)}.yellow{color:#9b6b00}.colorbox{padding:13px;border-radius:13px;color:white;font-weight:700}.colorbox.redbg{background:var(--red)}.colorbox.greenbg{background:var(--green)}.colorbox.yellowbg{background:var(--yellow)}.range{width:100%;accent-color:var(--teal)}.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1px solid var(--line);background:white;border-radius:12px;cursor:pointer}.quiz button:hover{border-color:var(--teal)}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}.notice{background:#fff8e5;border:1px solid #f1dfac;padding:12px 14px;border-radius:12px;color:#765719;font-size:13px;line-height:1.6}.hidden{display:none}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <div class="headrow"><span class="brand">STOCK LEARNING EXPERIENCE</span><span class="tag" style="color:white;border-color:#ffffff55">新手專用</span></div>
- <div class="logo">價格線索局 🔎</div><div class="sub">把股市當成一場線索推理遊戲</div>
- <div class="progress"><i id="progress"></i></div><div class="sub" id="progressText" style="margin-top:7px">完成 0 / 5 個學習任務</div>
-</div></header>
+<header><small>BEGINNER MARKET LAB · 教學模擬</small><h1>價格線索局</h1><p>從第一筆模擬投入開始，學會看懂漲跌、資金配置與投資風險。</p></header>
 <main class="wrap">
- <div class="stats">
-  <div class="stat"><small>學習積分</small><b id="points">0</b></div><div class="stat"><small>完成任務</small><b id="done">0</b></div><div class="stat"><small>徽章</small><b id="badges">0</b></div>
- </div>
- <nav id="nav">
-  <button class="active" data-tab="home">首頁</button><button data-tab="market">模擬市場</button><button data-tab="news">新聞解讀</button><button data-tab="learn">新手教室</button><button data-tab="quiz">知識挑戰</button>
- </nav>
- <section id="home">
-  <div class="hero-card"><span class="eyebrow">TODAY'S MISSION · 任務 01</span><h2>為什麼股價會變動？</h2><p class="muted">從虛構公司的新聞和市場線索開始，學會用自己的方式理解股市。</p><button class="btn" data-go="news">開始調查 →</button></div>
-  <div class="grid">
-   <button class="tile" data-go="market"><span class="emoji">📈</span><b>模擬市場</b><small>觀察價格變化</small></button>
-   <button class="tile" data-go="news"><span class="emoji">📰</span><b>新聞解讀</b><small>找出漲跌線索</small></button>
-   <button class="tile" data-go="learn"><span class="emoji">📚</span><b>新手教室</b><small>從零認識股票</small></button>
-   <button class="tile" data-go="quiz"><span class="emoji">🧩</span><b>知識挑戰</b><small>測試你的理解</small></button>
-  </div>
-  <div class="card" style="margin-top:12px"><h3>你的學習目標</h3><p class="muted" style="font-size:14px;line-height:1.7;margin:0">認識股價、理解市場消息、辨別風險、練習獨立思考。從零開始也能一步一步學會。</p></div>
- </section>
- <section id="market" hidden>
-  <div class="card"><span class="tag">虛構市場・模擬資料</span><h2 style="margin-top:13px">雲朵飲料公司</h2><div class="muted" style="font-size:12px">虛構代號 CLOUD · 不是真實證券</div>
-   <div class="muted" style="font-size:12px;margin-top:18px">模擬價格</div><div class="bigprice" id="price">50.00</div><div id="change" class="good">基準價格</div>
-   <svg viewBox="0 0 320 125" role="img" aria-label="虛構股價走勢示意圖"><path d="M5 15H315 M5 60H315 M5 105H315" stroke="#e2e8f0" stroke-dasharray="4 4"/><path id="line" d="M5 85 L55 72 L105 79 L155 46 L205 56 L255 26 L315 35" fill="none" stroke="#269d83" stroke-width="3" stroke-linecap="round"/></svg>
-   <h3>選擇市場情境</h3><div class="grid"><button class="choice" data-scenario="0">需求增加</button><button class="choice" data-scenario="1">成本上升</button><button class="choice" data-scenario="2">消息不明</button></div><p id="marketInfo" class="feedback muted">選擇一種情境，觀察模擬價格可能如何變化。</p>
-  </div>
- </section>
- <section id="news" hidden>
-  <div class="card"><span class="tag">案件 001 · 虛構新聞</span><h2 style="margin-top:13px">新品熱賣，獲利一定增加嗎？</h2><p class="muted" style="font-size:14px;line-height:1.7">雲朵飲料公司推出全新水果氣泡飲，首週訂單增加。但同時，原料價格上漲，讓公司的生產成本提高。</p><div class="panel"><b>調查問題</b><p class="muted" style="font-size:14px;margin-bottom:0">為什麼好消息出現後，股價不一定上漲？</p></div>
-   <h3>選出最合理的解釋</h3><div id="newsChoices"><button class="choice" data-answer="0">A. 銷售增加，公司一定會賺更多錢</button><button class="choice" data-answer="1">B. 原料成本上升可能抵銷部分收入成長</button><button class="choice" data-answer="2">C. 只要推出新品，股價就必須上漲</button></div><div id="newsFeedback" class="feedback" aria-live="polite"></div>
-  </div>
- </section>
- <section id="learn" hidden>
-  <div class="card"><span class="tag">BEGINNER CLASS</span><h2 style="margin-top:13px">從零開始認識股票</h2>
-   <details><summary>01｜股票是什麼？</summary><p>股票代表公司的一部分所有權。持有股票的人稱為股東。</p></details>
-   <details><summary>02｜股價為什麼會變動？</summary><p>買賣供需、公司消息、經濟環境和投資人預期，都可能影響股價。</p></details>
-   <details><summary>03｜什麼是股利？</summary><p>公司依照決議分配給股東的盈餘或其他款項，不是每家公司都會發放。</p></details>
-   <details><summary>04｜什麼是風險？</summary><p>投資結果可能不如預期，價格可能下跌，也可能損失投入的本金。</p></details>
-   <details><summary>05｜什麼是分散風險？</summary><p>避免把資源集中在單一標的或產業。分散也不能完全消除風險。</p></details>
-   <button class="btn full" id="finishLearn">完成基礎課程</button><div id="learnFeedback" class="feedback"></div>
-  </div>
- </section>
- <section id="quiz" hidden>
-  <div class="card"><span class="tag">LEVEL 01 · 知識挑戰</span><h2 style="margin-top:13px">股票價格下跌，是否代表公司一定經營失敗？</h2>
-   <div id="quizChoices"><button class="choice" data-answer="0">A. 是，股價跌就代表公司失敗</button><button class="choice" data-answer="1">B. 不一定，還要看其他資訊</button><button class="choice" data-answer="2">C. 是，所有股票都會一直下跌</button></div><div id="quizFeedback" class="feedback" aria-live="polite"></div><button class="btn secondary full" id="retry">重新挑戰</button>
-  </div>
-  <div class="card" style="margin-top:12px"><h3>成就收藏櫃 🏅</h3><p id="achievements" class="muted" style="font-size:14px">完成任務後，就能解鎖徽章。</p></div>
- </section>
- <p class="disclaimer">價格線索局｜原創課堂學習作品<br>所有公司名稱、代號、新聞和價格均為虛構教學資料，不代表真實市場，不可作為交易依據。</p>
-</main>
+<nav class="nav"><button class="active" data-tab="lab">配置實驗室</button><button data-tab="learn">看懂紅綠黃</button><button data-tab="risk">風險評估</button><button data-tab="quiz">新手挑戰</button></nav>
+<section id="lab">
+<div class="panel"><h2>01｜設定你的預算</h2><div class="field"><label for="budget">總預算（新台幣）</label><input id="budget" type="number" min="0" value="10000" inputmode="numeric"></div><p class="muted">預算由你決定。先選擇想研究的標的，不需要全部選。</p></div>
+<div class="panel"><h2>02｜選擇想研究的標的</h2><div class="grid" id="assets">
+<label class="asset"><input type="checkbox" class="pick" value="台積電"><span><strong>台積電</strong><small>股票｜課堂研究示例</small></span></label>
+<label class="asset"><input type="checkbox" class="pick" value="元大台灣50（0050）"><span><strong>元大台灣50（0050）</strong><small>ETF｜課堂研究示例</small></span></label>
+<label class="asset"><input type="checkbox" class="pick" value="國泰永續高股息"><span><strong>國泰永續高股息</strong><small>ETF｜課堂研究示例</small></span></label>
+<label class="asset"><input type="checkbox" class="pick" value="玉山金"><span><strong>玉山金</strong><small>股票｜課堂研究示例</small></span></label>
+</div><p class="muted">直接勾選公司或 ETF。價格與漲跌幅採教學假設，並非即時報價。</p></div>
+<div class="panel"><h2>03｜輸入各標的投入金額</h2><div class="grid" id="amounts">
+<div class="field amount-field" data-for="台積電"><label for="amt0">台積電｜投入金額（元）</label><input id="amt0" class="amount" type="text" inputmode="decimal" autocomplete="off" value="0" aria-label="台積電投入金額"></div>
+<div class="field amount-field" data-for="元大台灣50（0050）"><label for="amt1">元大台灣50（0050）｜投入金額（元）</label><input id="amt1" class="amount" type="text" inputmode="decimal" autocomplete="off" value="0" aria-label="元大台灣50投入金額"></div>
+<div class="field amount-field" data-for="國泰永續高股息"><label for="amt2">國泰永續高股息｜投入金額（元）</label><input id="amt2" class="amount" type="text" inputmode="decimal" autocomplete="off" value="0" aria-label="國泰永續高股息投入金額"></div>
+<div class="field amount-field" data-for="玉山金"><label for="amt3">玉山金｜投入金額（元）</label><input id="amt3" class="amount" type="text" inputmode="decimal" autocomplete="off" value="0" aria-label="玉山金投入金額"></div>
+<p id="amountHint" class="muted">先勾選上方想研究的標的，這裡就會出現對應的金額欄位。</p></div></div>
+<div class="panel"><h2>04｜看看假設漲跌後的結果</h2><div class="row"><label for="move">假設價格變動</label><b id="moveLabel">+10%</b></div><input class="range" id="move" type="range" min="-30" max="30" value="10"><div class="stats"><div class="stat"><small>已投入</small><b id="invested">NT$0</b></div><div class="stat"><small>剩餘預算</small><b id="remaining">NT$10,000</b></div><div class="stat"><small>模擬損益</small><b id="profit">+NT$0</b></div><div class="stat"><small>變動後價值</small><b id="future">NT$0</b></div></div><p class="muted" id="resultExplain">勾選標的並輸入投入金額後，這裡會顯示試算結果。</p></div>
+</section>
+<section id="learn" class="hidden">
+<div class="panel"><h2>台灣股市的紅、綠、黃</h2><p class="muted">台灣股市一般報價畫面常用紅色表示上漲、綠色表示下跌。黃色不是統一的漲跌方向，這個網站用它代表「提醒」。</p><div class="grid"><div class="colorbox redbg">紅色｜上漲 ↑<br><small>價格比比較基準高，例如 +5%。</small></div><div class="colorbox greenbg">綠色｜下跌 ↓<br><small>價格比比較基準低，例如 -5%。</small></div><div class="colorbox yellowbg">黃色｜注意 !<br><small>代表風險或需要留意的提醒，不代表一定賺或賠。</small></div></div></div>
+<div class="panel"><h2>漲幅到底怎麼算？</h2><p>假設投入 NT$2,000，模擬上漲 10%：</p><div class="stats"><div class="stat"><small>原投入</small><b>NT$2,000</b></div><div class="stat"><small>增加金額</small><b class="red">+NT$200</b></div><div class="stat"><small>變動後價值</small><b>NT$2,200</b></div></div><p class="muted">計算方式：投入金額 × 漲跌幅 = 模擬損益。下跌 10% 時，損益就是 -NT$200。</p></div>
+</section>
+<section id="risk" class="hidden">
+<div class="panel"><h2>配置風險檢查</h2><p class="muted">以下是入門教育提示，不是正式投資評級，也不會替你決定買賣。</p><div id="riskReport" class="notice">先到配置實驗室選擇標的並輸入金額。</div><div id="riskBars"></div></div>
+<div class="panel"><h2>認識三種常見風險</h2><ul><li><b>集中風險：</b>太多資金放在同一標的，單一標的變動對整體影響較大。</li><li><b>市場風險：</b>整體市場下跌時，多個標的可能同時受到影響。</li><li><b>波動風險：</b>價格上下變動幅度較大，帳面價值可能短期變化明顯。</li></ul><p class="muted">分散標的數量不代表沒有風險；不同標的也可能一起下跌。</p></div>
+</section>
+<section id="quiz" class="hidden"><div class="panel quiz"><h2>新手知識挑戰</h2><p><b>題目：</b>如果投入 NT$5,000，假設價格下跌 10%，模擬損失是多少？</p><button data-answer="wrong">A. NT$50</button><button data-answer="correct">B. NT$500</button><button data-answer="wrong">C. NT$5,000</button><div id="quizResult" class="notice hidden"></div></div></section>
+<div class="notice">重要說明：本網站為教育用途的模擬工具。金額與漲跌幅由使用者自行輸入，並非即時市場資料、獲利預測或投資建議。真實投資前應了解商品特性與可能損失。</div>
+</main><footer>價格線索局 · 原創課堂學習專案</footer>
 <script>
-(()=> {
- const $=id=>document.getElementById(id), done=new Set();let points=0,newsCorrect=false,quizCorrect=false;
- function update(){ $('points').textContent=points;$('done').textContent=done.size;$('badges').textContent=done.size;$('progress').style.width=(done.size/5*100)+'%';$('progressText').textContent=`完成 ${done.size} / 5 個學習任務`;$('achievements').textContent=done.size?`已解鎖 ${done.size} 枚徽章：${[...done].join('、')}`:'完成任務後，就能解鎖徽章。';}
- function complete(k){if(!done.has(k)){done.add(k);points+=20;update()}}
- function page(p){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===p));window.scrollTo({top:0,behavior:'smooth'});}
- document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.tab)));
- document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.go)));
- document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{let n=+b.dataset.scenario,arr=[['55.00','+10%','需求增加可能讓市場對未來收入有較高期待，但仍要觀察成本與實際獲利。','M5 85 L55 78 L105 64 L155 50 L205 42 L255 24 L315 12'],['45.00','-10%','成本上升可能壓縮獲利空間，市場可能因此重新評估公司價值。','M5 20 L55 32 L105 45 L155 43 L205 70 L255 88 L315 105'],['50.00','0%','資訊不足時，市場可能有不同解讀，價格也可能波動。','M5 60 L55 35 L105 75 L155 45 L205 82 L255 50 L315 63']][n];$('price').textContent=arr[0];$('change').textContent=arr[1];$('change').className=n===1?'bad':'good';$('marketInfo').textContent=arr[2];$('line').setAttribute('d',arr[3]);complete('模擬市場');}));
- function answer(kind,n){let correct=n===1,fb=$(kind+'Feedback'),container=$(kind+'Choices');container.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',+b.dataset.answer===n));if(correct){fb.className='feedback good';fb.textContent=kind==='news'?'答對了！銷售增加不代表獲利一定增加，還要考慮成本。':'答對了！股價會受多種因素影響，不能只靠價格判斷公司的經營狀況。';if(kind==='news'&&!newsCorrect){newsCorrect=true;complete('新聞解讀')}if(kind==='quiz'&&!quizCorrect){quizCorrect=true;complete('知識挑戰')}}else{fb.className='feedback bad';fb.textContent='再想想！試著從公司營運、成本和市場預期一起思考。'}}
- document.querySelectorAll('#newsChoices button').forEach(b=>b.addEventListener('click',()=>answer('news',+b.dataset.answer)));
- document.querySelectorAll('#quizChoices button').forEach(b=>b.addEventListener('click',()=>answer('quiz',+b.dataset.answer)));
- $('finishLearn').addEventListener('click',()=>{complete('新手教室');$('learnFeedback').textContent='課程完成！你已經認識五個股票入門概念。'});
- $('retry').addEventListener('click',()=>{$('quizFeedback').textContent='';document.querySelectorAll('#quizChoices button').forEach(b=>b.classList.remove('selected'))});
+(function(){
+ const picks=[...document.querySelectorAll('.pick')];
+ const fields=[...document.querySelectorAll('.amount-field')];
+ const money=n=>'NT$'+Math.round(n).toLocaleString('zh-TW');
+ const val=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+ function update(){
+  const chosen=picks.filter(x=>x.checked);
+  fields.forEach(f=>f.classList.remove('hidden'));
+  document.getElementById('amountHint').classList.toggle('hidden',chosen.length>0);
+  const ids=['amt0','amt1','amt2','amt3'];
+  let total=0, largest=0;
+  chosen.forEach(x=>{const f=fields.find(f=>f.dataset.for===x.value);const input=f.querySelector('input');const n=Math.max(0,Number(String(input.value).replace(/,/g, ''))||0);total+=n;largest=Math.max(largest,n)});
+  const budget=val('budget'), pct=Number(document.getElementById('move').value), gain=total*pct/100, remain=budget-total;
+  document.getElementById('moveLabel').textContent=(pct>0?'+':'')+pct+'%';
+  document.getElementById('moveLabel').className=pct>0?'red':pct<0?'green':'';
+  document.getElementById('invested').textContent=money(total);
+  document.getElementById('remaining').textContent=money(remain);
+  document.getElementById('remaining').className=remain<0?'red':'';
+  document.getElementById('profit').textContent=(gain>0?'+':'')+money(gain);
+  document.getElementById('profit').className=gain>0?'red':gain<0?'green':'';
+  document.getElementById('future').textContent=money(total+gain);
+  document.getElementById('resultExplain').textContent=total?'假設所有已選標的都同幅度'+(pct>0?'上漲':pct<0?'下跌':'不變')+' '+Math.abs(pct)+'%，模擬損益為 '+money(gain)+'。這不是未來預測。':'勾選標的並輸入投入金額後，這裡會顯示試算結果。';
+  const report=total===0?'先選擇標的並輸入金額，才能進行初步檢查。':remain<0?'目前投入總額超過預算，請調整金額。':largest/total>=.8?'黃色提醒：至少 80% 資金集中在單一標的，集中風險較高。':largest/total>=.5?'黃色提醒：超過一半資金集中在單一標的，請留意集中風險。':chosen.length<2?'目前只有一個標的，尚未分散配置。':'目前沒有單一標的占比達一半；但多個標的仍可能一起下跌。';
+  document.getElementById('riskReport').textContent=report;
+  const bars=document.getElementById('riskBars');bars.innerHTML='';chosen.forEach(x=>{const f=fields.find(f=>f.dataset.for===x.value);const n=Math.max(0,Number(String(f.querySelector('input').value).replace(/,/g, ''))||0);const p=total?n/total*100:0;const d=document.createElement('div');d.innerHTML='<div class="row"><span>'+x.value+'</span><b>'+p.toFixed(1)+'%</b></div><div class="bar"><span style="width:'+p+'%"></span></div>';bars.append(d)});
+ }
+ picks.forEach(x=>x.addEventListener('change',()=>{x.closest('.asset').classList.toggle('selected',x.checked);update()}));
+ fields.forEach(f=>f.querySelector('input').addEventListener('input',update));
+ document.getElementById('budget').addEventListener('input',update);
+ document.getElementById('move').addEventListener('input',update);
+ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));['lab','learn','risk','quiz'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='risk')update()}));
+ document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById('quizResult');r.classList.remove('hidden');r.textContent=b.dataset.answer==='correct'?'答對了！5,000 × 10% = 500 元。下跌時，這是模擬減少的金額。':'再試一次：投入金額 × 下跌幅度 = 模擬損失。5,000 × 10% = 500 元。'}));
  update();
 })();
-</script>
-<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
-</body></html>
+</script></body></html>
